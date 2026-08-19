@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Monthly Report{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Monthly Report - {{ start_d.strftime('%B %Y') }}</h4>
+  <a href="{{ url_for('report_monthly', month=month_str, export='csv') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download"></i> Export CSV</a>
+</div>
+<form class="mb-3" method="get">
+  <input type="month" name="month" value="{{ month_str }}" class="form-control" style="max-width:220px;" onchange="this.form.submit()">
+</form>
+<div class="row">
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">{{ summary.total_bookings }}</div><div class="label">Bookings</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ summary.revenue }}</div><div class="label">Revenue</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ summary.gst }}</div><div class="label">GST</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ summary.payments }}</div><div class="label">Payments</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ summary.outstanding }}</div><div class="label">Outstanding</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ summary.expenses }}</div><div class="label">Expenses</div></div></div>
+</div>
+<div class="card p-3">
+  <div class="value fs-4">Net Amount: ₹{{ summary.net }}</div>
+</div>
+{% endblock %}

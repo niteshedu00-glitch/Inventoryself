@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Audit Log{% endblock %}
+{% block content %}
+<h4 class="mb-3">Audit Log</h4>
+<div class="card p-3">
+<table class="table table-sm mb-0">
+  <thead><tr><th>Time</th><th>User</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+    <tr><td>{{ log.created_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ log.user.name if log.user else 'System' }}</td><td>{{ log.action }}</td></tr>
+  {% else %}<tr><td colspan="3" class="text-muted text-center py-3">No activity recorded yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

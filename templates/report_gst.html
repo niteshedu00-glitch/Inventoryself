@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}GST Report{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">GST Report</h4>
+  <a href="{{ url_for('report_gst', start=start_d, end=end_d, export='csv') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download"></i> Export CSV</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto"><input type="date" name="start" value="{{ start_d }}" class="form-control"></div>
+  <div class="col-auto"><input type="date" name="end" value="{{ end_d }}" class="form-control"></div>
+  <div class="col-auto"><button class="btn btn-brand">Apply</button></div>
+</form>
+<div class="row">
+  <div class="col-md-3 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ taxable }}</div><div class="label">Taxable Amount</div></div></div>
+  <div class="col-md-3 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ cgst }}</div><div class="label">CGST</div></div></div>
+  <div class="col-md-3 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ sgst }}</div><div class="label">SGST</div></div></div>
+  <div class="col-md-3 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ total_gst }}</div><div class="label">Total GST</div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}New Booking{% endblock %}
+{% block content %}
+<h4 class="mb-3">New Courier Booking</h4>
+<div class="card p-4">
+<form method="POST">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Customer *</label>
+      <select name="customer_id" id="customerSelect" class="form-select" required>
+        <option value="">Select customer</option>
+        {% for c in customers %}
+        <option value="{{ c.id }}" data-type="{{ c.customer_type }}">{{ c.name }}{% if c.company_name %} ({{ c.company_name }}){% endif %} - {{ c.customer_type }}</option>
+        {% endfor %}
+      </select>
+      <div class="form-text">No customer? <a href="{{ url_for('customer_add') }}">Add one first</a>.</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Sender Name</label>
+      <input type="text" name="sender_name" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Receiver Name</label>
+      <input type="text" name="receiver_name" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Receiver Mobile</label>
+      <input type="text" name="receiver_mobile" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Pickup Address</label>
+      <input type="text" name="pickup_address" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Delivery Address</label>
+      <input type="text" name="delivery_address" class="form-control">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Parcel Type</label>
+      <input type="text" name="parcel_type" class="form-control" placeholder="Document / Package">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Weight (kg)</label>
+      <input type="number" step="0.01" name="weight" class="form-control">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Courier Service</label>
+      <input type="text" name="courier_service" class="form-control" placeholder="e.g. DTDC, Delhivery">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Delivery Type</label>
+      <select name="delivery_type" class="form-select">
+        <option value="standard">Standard</option>
+        <option value="express">Express</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Courier Charge (₹) *</label>
+      <input type="number" step="0.01" id="charge" name="courier_charge" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">GST ({{ (gst_rate*100)|round|int }}%)</label>
+      <input type="text" id="gstDisplay" class="form-control" readonly value="0.00">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Total Amount</label>
+      <input type="text" id="totalDisplay" class="form-control fw-bold" readonly value="0.00">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Payment Type *</label>
+      <select name="payment_type" id="paymentType" class="form-select">
+        <option value="immediate">Pay Immediately</option>
+        <option value="credit" id="creditOption" disabled>Add to Monthly Credit</option>
+      </select>
+      <div class="form-text">Credit billing is only available for customers marked as "credit" type.</div>
+    </div>
+    <div class="col-md-6" id="paymentMethodWrap">
+      <label class="form-label">Payment Method</label>
+      <select name="payment_method" class="form-select">
+        <option value="cash">Cash</option>
+        <option value="upi">UPI</option>
+        <option value="bank_transfer">Bank Transfer</option>
+        <option value="card">Card</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-brand mt-4" type="submit">Create Booking</button>
+  <a href="{{ url_for('bookings_list') }}" class="btn btn-outline-secondary mt-4">Cancel</a>
+</form>
+</div>
+
+<script>
+const GST_RATE = {{ gst_rate }};
+const chargeInput = document.getElementById('charge');
+const gstDisplay = document.getElementById('gstDisplay');
+const totalDisplay = document.getElementById('totalDisplay');
+const customerSelect = document.getElementById('customerSelect');
+const creditOption = document.getElementById('creditOption');
+const paymentType = document.getElementById('paymentType');
+const paymentMethodWrap = document.getElementById('paymentMethodWrap');
+
+function recalc() {
+  const charge = parseFloat(chargeInput.value) || 0;
+  const gst = charge * GST_RATE;
+  gstDisplay.value = gst.toFixed(2);
+  totalDisplay.value = (charge + gst).toFixed(2);
+}
+chargeInput.addEventListener('input', recalc);
+
+customerSelect.addEventListener('change', function() {
+  const opt = customerSelect.options[customerSelect.selectedIndex];
+  const type = opt.getAttribute('data-type');
+  if (type === 'credit') {
+    creditOption.disabled = false;
+  } else {
+    creditOption.disabled = true;
+    if (paymentType.value === 'credit') paymentType.value = 'immediate';
+  }
+  togglePaymentMethod();
+});
+
+function togglePaymentMethod() {
+  paymentMethodWrap.style.display = paymentType.value === 'credit' ? 'none' : 'block';
+}
+paymentType.addEventListener('change', togglePaymentMethod);
+</script>
+{% endblock %}

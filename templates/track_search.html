@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Track Search{% endblock %}
+{% block content %}
+<h4 class="mb-3">Search by Tracking ID</h4>
+<div class="card p-4 mb-4">
+<form method="get" class="d-flex gap-2">
+  <input type="text" name="tracking_id" value="{{ tracking_id }}" class="form-control" placeholder="Enter tracking ID e.g. TRKAB12CD34" autofocus>
+  <button class="btn btn-brand" type="submit"><i class="bi bi-search"></i> Search</button>
+</form>
+</div>
+
+{% if tracking_id %}
+  {% if booking %}
+  <div class="card p-4">
+    <h5>{{ booking.tracking_id }} <span class="badge badge-{{ booking.payment_status }}">{{ booking.payment_status }}</span></h5>
+    <table class="table table-sm mt-3">
+      <tr><th>Customer</th><td>{{ booking.customer.name }}</td></tr>
+      <tr><th>Booking Date</th><td>{{ booking.booking_date }}</td></tr>
+      <tr><th>Sender</th><td>{{ booking.sender_name or '-' }}</td></tr>
+      <tr><th>Receiver</th><td>{{ booking.receiver_name or '-' }}</td></tr>
+      <tr><th>Amount</th><td>₹{{ "%.2f"|format(booking.total_amount) }}</td></tr>
+      <tr><th>Invoice</th><td>{% if booking.invoice_id %}<a href="{{ url_for('invoice_detail', invoice_id=booking.invoice_id) }}">{{ booking.invoice.invoice_number }}</a>{% else %}Not yet invoiced{% endif %}</td></tr>
+      <tr><th>Booked By</th><td>{{ booking.creator.name if booking.creator else '-' }}</td></tr>
+    </table>
+    <a href="{{ url_for('booking_detail', booking_id=booking.id) }}" class="btn btn-outline-secondary btn-sm">View Full Details</a>
+  </div>
+  {% else %}
+  <div class="alert alert-warning">No booking found for tracking ID "{{ tracking_id }}".</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

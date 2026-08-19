@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Stores{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Stores / Franchises</h4>
+  <a href="{{ url_for('store_add') }}" class="btn btn-brand btn-sm"><i class="bi bi-plus-circle"></i> Add Store</a>
+</div>
+<div class="card p-3">
+<table class="table table-sm table-hover mb-0">
+  <thead><tr><th>Store Name</th><th>Owner</th><th>Phone</th><th>GSTIN</th><th>Address</th></tr></thead>
+  <tbody>
+  {% for s in stores %}
+    <tr><td>{{ s.store_name }}</td><td>{{ s.owner or '-' }}</td><td>{{ s.phone or '-' }}</td><td>{{ s.gstin or '-' }}</td><td>{{ s.address or '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

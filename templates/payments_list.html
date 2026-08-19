@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Payments</h4>
+  <a href="{{ url_for('payment_add') }}" class="btn btn-brand btn-sm"><i class="bi bi-plus-circle"></i> Receive Payment</a>
+</div>
+<div class="card p-3">
+<table class="table table-sm table-hover mb-0">
+  <thead><tr><th>Date</th><th>Customer</th><th>Against</th><th class="text-end">Amount</th><th>Method</th><th>Received By</th></tr></thead>
+  <tbody>
+  {% for p in payments %}
+    <tr>
+      <td>{{ p.payment_date }}</td>
+      <td>{{ p.customer.name }}</td>
+      <td>
+        {% if p.booking_id %}Booking {{ p.booking.tracking_id }}
+        {% elif p.invoice_id %}Invoice {{ p.invoice.invoice_number }}
+        {% else %}General{% endif %}
+      </td>
+      <td class="text-end fw-bold">₹{{ "%.2f"|format(p.amount) }}</td>
+      <td class="text-capitalize">{{ p.payment_method.replace('_',' ') }}</td>
+      <td>{{ p.receiver.name if p.receiver else '-' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted text-center py-3">No payments recorded.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h4 class="mb-3">Reports</h4>
+<div class="row g-3">
+  <div class="col-md-3">
+    <a href="{{ url_for('report_daily') }}" class="text-decoration-none">
+      <div class="card p-4 text-center h-100"><i class="bi bi-calendar-day fs-1 mb-2"></i><div>Daily Report</div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('report_monthly') }}" class="text-decoration-none">
+      <div class="card p-4 text-center h-100"><i class="bi bi-calendar-month fs-1 mb-2"></i><div>Monthly Report</div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('report_customer') }}" class="text-decoration-none">
+      <div class="card p-4 text-center h-100"><i class="bi bi-people fs-1 mb-2"></i><div>Customer Report</div></div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('report_gst') }}" class="text-decoration-none">
+      <div class="card p-4 text-center h-100"><i class="bi bi-receipt-cutoff fs-1 mb-2"></i><div>GST Report</div></div>
+    </a>
+  </div>
+</div>
+{% endblock %}

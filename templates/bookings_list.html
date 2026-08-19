@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Bookings</h4>
+  <a href="{{ url_for('booking_add') }}" class="btn btn-brand btn-sm"><i class="bi bi-plus-circle"></i> New Booking</a>
+</div>
+<div class="mb-3">
+  <a href="{{ url_for('bookings_list') }}" class="btn btn-sm {{ 'btn-brand' if not status else 'btn-outline-secondary' }}">All</a>
+  {% for s in statuses %}
+  <a href="{{ url_for('bookings_list', status=s) }}" class="btn btn-sm {{ 'btn-brand' if status==s else 'btn-outline-secondary' }} text-capitalize">{{ s }}</a>
+  {% endfor %}
+</div>
+<div class="card p-3">
+<table class="table table-sm table-hover mb-0">
+  <thead><tr><th>Tracking ID</th><th>Date</th><th>Customer</th><th>Receiver</th><th class="text-end">Charge</th><th class="text-end">Total</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td><a href="{{ url_for('booking_detail', booking_id=b.id) }}">{{ b.tracking_id }}</a></td>
+      <td>{{ b.booking_date }}</td>
+      <td>{{ b.customer.name }}</td>
+      <td>{{ b.receiver_name or '-' }}</td>
+      <td class="text-end">₹{{ "%.2f"|format(b.courier_charge) }}</td>
+      <td class="text-end fw-bold">₹{{ "%.2f"|format(b.total_amount) }}</td>
+      <td><span class="badge badge-{{ b.payment_status }}">{{ b.payment_status }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-muted text-center py-3">No bookings found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ invoice.invoice_number }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h4 class="mb-0">Invoice {{ invoice.invoice_number }}</h4>
+  <div>
+    <a href="{{ url_for('invoice_pdf', invoice_id=invoice.id) }}" class="btn btn-brand btn-sm"><i class="bi bi-file-earmark-pdf"></i> Download PDF</a>
+    <button onclick="window.print()" class="btn btn-outline-secondary btn-sm"><i class="bi bi-printer"></i> Print</button>
+  </div>
+</div>
+
+<div class="card p-4">
+  <div class="d-flex justify-content-between">
+    <div>
+      <h5>{{ store.store_name }}</h5>
+      <div>{{ store.address }}</div>
+      <div>GSTIN: {{ store.gstin }} | Phone: {{ store.phone }}</div>
+    </div>
+    <div class="text-end">
+      <h6>Tax Invoice</h6>
+      <div>{{ invoice.invoice_number }}</div>
+      <div>Date: {{ invoice.invoice_date }}</div>
+      <div>Period: {{ invoice.period_start }} to {{ invoice.period_end }}</div>
+    </div>
+  </div>
+  <hr>
+  <div class="mb-3">
+    <b>Bill To:</b> {{ customer.name }} {% if customer.company_name %}({{ customer.company_name }}){% endif %}<br>
+    {{ customer.address or '' }}<br>
+    GSTIN: {{ customer.gstin or '-' }}
+  </div>
+
+  <table class="table table-sm table-bordered">
+    <thead><tr><th>Tracking ID</th><th>Date</th><th>Sender</th><th>Receiver</th><th class="text-end">Charge</th></tr></thead>
+    <tbody>
+    {% for b in bookings %}
+      <tr><td>{{ b.tracking_id }}</td><td>{{ b.booking_date }}</td><td>{{ b.sender_name or '-' }}</td>
+      <td>{{ b.receiver_name or '-' }}</td><td class="text-end">₹{{ "%.2f"|format(b.courier_charge) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="row justify-content-end">
+    <div class="col-md-5">
+      <table class="table table-sm">
+        <tr><th>Taxable Amount</th><td class="text-end">₹{{ "%.2f"|format(invoice.taxable_amount) }}</td></tr>
+        <tr><th>CGST</th><td class="text-end">₹{{ "%.2f"|format(invoice.cgst) }}</td></tr>
+        <tr><th>SGST</th><td class="text-end">₹{{ "%.2f"|format(invoice.sgst) }}</td></tr>
+        <tr><th>Invoice Total</th><td class="text-end fw-bold">₹{{ "%.2f"|format(invoice.total_amount) }}</td></tr>
+        <tr><th>Previous Outstanding</th><td class="text-end">₹{{ "%.2f"|format(invoice.previous_outstanding) }}</td></tr>
+        <tr><th>Amount Paid</th><td class="text-end">₹{{ "%.2f"|format(invoice.paid_amount) }}</td></tr>
+        <tr class="table-warning"><th>Balance Due</th><td class="text-end fw-bold">₹{{ "%.2f"|format(invoice.outstanding_amount) }}</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

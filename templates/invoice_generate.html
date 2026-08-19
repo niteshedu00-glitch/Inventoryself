@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Generate Invoice{% endblock %}
+{% block content %}
+<h4 class="mb-3">Generate Monthly GST Invoice</h4>
+<div class="card p-4" style="max-width:600px;">
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Credit Customer *</label>
+    <select name="customer_id" class="form-select" required>
+      <option value="">Select customer</option>
+      {% for c in customers %}
+      <option value="{{ c.id }}">{{ c.name }}{% if c.company_name %} ({{ c.company_name }}){% endif %}</option>
+      {% endfor %}
+    </select>
+    {% if not customers %}
+    <div class="form-text text-warning">No credit-type customers found. Mark a customer as "credit" type first.</div>
+    {% endif %}
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Period Start *</label>
+      <input type="date" name="period_start" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Period End *</label>
+      <input type="date" name="period_end" class="form-control" required>
+    </div>
+  </div>
+  <div class="form-text mt-2">This will bundle all unbilled credit bookings for the customer in the selected date range into one GST invoice.</div>
+  <button class="btn btn-brand mt-4" type="submit">Generate Invoice</button>
+  <a href="{{ url_for('invoices_list') }}" class="btn btn-outline-secondary mt-4">Cancel</a>
+</form>
+</div>
+{% endblock %}

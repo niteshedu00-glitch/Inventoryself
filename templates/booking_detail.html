@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ b.tracking_id }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Booking - {{ b.tracking_id }}</h4>
+  <span class="badge badge-{{ b.payment_status }} fs-6">{{ b.payment_status }}</span>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <div class="card p-3 h-100">
+      <h6>Parcel Details</h6>
+      <table class="table table-sm mb-0">
+        <tr><th>Customer</th><td><a href="{{ url_for('customer_detail', customer_id=b.customer.id) }}">{{ b.customer.name }}</a></td></tr>
+        <tr><th>Sender</th><td>{{ b.sender_name or '-' }}</td></tr>
+        <tr><th>Receiver</th><td>{{ b.receiver_name or '-' }} ({{ b.receiver_mobile or '-' }})</td></tr>
+        <tr><th>Pickup</th><td>{{ b.pickup_address or '-' }}</td></tr>
+        <tr><th>Delivery</th><td>{{ b.delivery_address or '-' }}</td></tr>
+        <tr><th>Parcel Type</th><td>{{ b.parcel_type or '-' }}</td></tr>
+        <tr><th>Weight</th><td>{{ b.weight }} kg</td></tr>
+        <tr><th>Service</th><td>{{ b.courier_service or '-' }} ({{ b.delivery_type }})</td></tr>
+        <tr><th>Booked By</th><td>{{ b.creator.name if b.creator else '-' }} on {{ b.created_at.strftime('%d %b %Y %H:%M') }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="card p-3 h-100">
+      <h6>Billing</h6>
+      <table class="table table-sm mb-0">
+        <tr><th>Courier Charge</th><td>₹{{ "%.2f"|format(b.courier_charge) }}</td></tr>
+        <tr><th>GST</th><td>₹{{ "%.2f"|format(b.gst_amount) }}</td></tr>
+        <tr><th>Total Amount</th><td class="fw-bold">₹{{ "%.2f"|format(b.total_amount) }}</td></tr>
+        <tr><th>Paid</th><td>₹{{ "%.2f"|format(b.paid_amount) }}</td></tr>
+        <tr><th>Payment Method</th><td class="text-capitalize">{{ (b.payment_method or '-').replace('_',' ') }}</td></tr>
+        {% if b.invoice_id %}
+        <tr><th>Billed On</th><td><a href="{{ url_for('invoice_detail', invoice_id=b.invoice_id) }}">Invoice #{{ b.invoice.invoice_number }}</a></td></tr>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

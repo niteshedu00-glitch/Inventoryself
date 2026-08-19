@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Add Store{% endblock %}
+{% block content %}
+<h4 class="mb-3">Add Store / Franchise</h4>
+<div class="card p-4" style="max-width:600px;">
+<form method="POST">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Store Name *</label>
+      <input type="text" name="store_name" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Owner</label>
+      <input type="text" name="owner" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Phone</label>
+      <input type="text" name="phone" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">GSTIN</label>
+      <input type="text" name="gstin" class="form-control">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Address</label>
+      <input type="text" name="address" class="form-control">
+    </div>
+  </div>
+  <button class="btn btn-brand mt-4" type="submit">Create Store</button>
+  <a href="{{ url_for('stores_list') }}" class="btn btn-outline-secondary mt-4">Cancel</a>
+</form>
+</div>
+{% endblock %}

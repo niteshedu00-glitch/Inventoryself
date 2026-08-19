@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Add User{% endblock %}
+{% block content %}
+<h4 class="mb-3">Add User</h4>
+<div class="card p-4" style="max-width:600px;">
+<form method="POST">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Name *</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email *</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Password *</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Role *</label>
+      <select name="role" class="form-select">
+        {% for r in roles %}<option value="{{ r }}">{{ r|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Store *</label>
+      <select name="store_id" class="form-select" required>
+        {% for s in stores %}<option value="{{ s.id }}">{{ s.store_name }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-brand mt-4" type="submit">Create User</button>
+  <a href="{{ url_for('users_list') }}" class="btn btn-outline-secondary mt-4">Cancel</a>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Login - Courier Manager{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+  <div class="card login-card p-4">
+    <div class="text-center mb-3">
+      <i class="bi bi-box-seam" style="font-size:2.5rem; color:#1f4e5f;"></i>
+      <h4 class="mt-2 mb-0">Courier Franchise Manager</h4>
+      <small class="text-muted">Sign in to continue</small>
+    </div>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" required>
+      </div>
+      <button class="btn btn-brand w-100" type="submit">Login</button>
+    </form>
+    <hr>
+    <small class="text-muted">Default admin: <b>admin@example.com</b> / <b>admin123</b></small>
+  </div>
+</div>
+{% endblock %}

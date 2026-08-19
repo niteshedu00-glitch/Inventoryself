@@ -1,0 +1,23 @@
+:root {
+  --brand: #1f4e5f;
+  --brand-dark: #163944;
+  --accent: #e08e45;
+}
+body { background: #f4f6f8; }
+.app-navbar { background: var(--brand-dark) !important; }
+.card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.stat-card { border-left: 4px solid var(--brand); }
+.stat-card .value { font-size: 1.6rem; font-weight: 700; color: var(--brand-dark); }
+.stat-card .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: #888; }
+.btn-brand { background: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); color: #fff; }
+.badge-paid { background: #2e8b57; }
+.badge-credit { background: #d9822b; }
+.badge-unpaid { background: #c0392b; }
+.badge-partial { background: #8e44ad; }
+.table-sm td, .table-sm th { vertical-align: middle; }
+.login-wrapper { min-height: 100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); }
+.login-card { max-width: 400px; width: 100%; }
+@media print {
+  .no-print { display: none !important; }
+}

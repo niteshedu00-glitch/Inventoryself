@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Dashboard</h4>
+  {% if stores %}
+  <form class="d-flex" method="get">
+    <select name="store_id" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for s in stores %}
+      <option value="{{ s.id }}" {% if s.id==sid %}selected{% endif %}>{{ s.store_name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  {% endif %}
+</div>
+
+<div class="row mb-2">
+  <div class="col-12"><h6 class="text-muted">Today's Summary</h6></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">{{ today_summary.total_bookings }}</div><div class="label">Bookings</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ today_summary.booking_amount }}</div><div class="label">Booking Amount</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ today_summary.paid_amount }}</div><div class="label">Paid</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ today_summary.credit_amount }}</div><div class="label">Credit</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ today_summary.collection }}</div><div class="label">Collection</div></div></div>
+</div>
+
+<div class="row mb-2">
+  <div class="col-12"><h6 class="text-muted">Monthly Summary</h6></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">{{ month_summary.total_bookings }}</div><div class="label">Bookings</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ month_summary.revenue }}</div><div class="label">Revenue</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ month_summary.gst }}</div><div class="label">GST</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ month_summary.expenses }}</div><div class="label">Expenses</div></div></div>
+  <div class="col-md-2 col-6 mb-3"><div class="card stat-card p-3"><div class="value">₹{{ month_summary.net_amount }}</div><div class="label">Net Amount</div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-6 mb-4">
+    <div class="card p-3">
+      <h6>Quick Actions</h6>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <a href="{{ url_for('booking_add') }}" class="btn btn-brand btn-sm"><i class="bi bi-plus-circle"></i> New Booking</a>
+        <a href="{{ url_for('customer_add') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-person-plus"></i> Add Customer</a>
+        <a href="{{ url_for('payment_add') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-cash"></i> Receive Payment</a>
+        <a href="{{ url_for('invoice_generate') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-receipt"></i> Generate Invoice</a>
+        <a href="{{ url_for('track_search') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-search"></i> Search Tracking</a>
+        <a href="{{ url_for('reports_home') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bar-chart"></i> Reports</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 mb-4">
+    <div class="card p-3">
+      <h6>Today's Collection Breakdown</h6>
+      <table class="table table-sm mb-0 mt-2">
+        <tbody>
+        {% for method, amt in collection_breakdown.items() %}
+          <tr><td class="text-capitalize">{{ method.replace('_',' ') }}</td><td class="text-end">₹{{ "%.2f"|format(amt) }}</td></tr>
+        {% else %}
+          <tr><td class="text-muted">No collections recorded today.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3">
+  <h6>Top Outstanding Customers</h6>
+  <table class="table table-sm mt-2">
+    <thead><tr><th>Customer</th><th>Type</th><th class="text-end">Outstanding</th><th></th></tr></thead>
+    <tbody>
+    {% for c in outstanding_customers %}
+      <tr>
+        <td>{{ c.name }} {% if c.company_name %}<small class="text-muted">({{ c.company_name }})</small>{% endif %}</td>
+        <td class="text-capitalize">{{ c.customer_type }}</td>
+        <td class="text-end fw-bold text-danger">₹{{ "%.2f"|format(c.outstanding_balance) }}</td>
+        <td><a href="{{ url_for('customer_detail', customer_id=c.id) }}" class="btn btn-sm btn-outline-secondary">View</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="text-muted">No outstanding balances 🎉</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

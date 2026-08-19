@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Customers</h4>
+  <a href="{{ url_for('customer_add') }}" class="btn btn-brand btn-sm"><i class="bi bi-person-plus"></i> Add Customer</a>
+</div>
+<form class="mb-3" method="get">
+  <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by name, company or phone...">
+</form>
+<div class="card p-3">
+<table class="table table-sm table-hover mb-0">
+  <thead><tr><th>Name</th><th>Company</th><th>Phone</th><th>Type</th><th class="text-end">Outstanding</th><th></th></tr></thead>
+  <tbody>
+  {% for c in customers %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.company_name or '-' }}</td>
+      <td>{{ c.phone or '-' }}</td>
+      <td><span class="badge bg-{{ 'warning text-dark' if c.customer_type=='credit' else 'secondary' }}">{{ c.customer_type }}</span></td>
+      <td class="text-end {% if c.outstanding_balance > 0 %}text-danger fw-bold{% endif %}">₹{{ "%.2f"|format(c.outstanding_balance) }}</td>
+      <td><a href="{{ url_for('customer_detail', customer_id=c.id) }}" class="btn btn-sm btn-outline-secondary">View</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted text-center py-3">No customers found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

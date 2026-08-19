@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Add Customer{% endblock %}
+{% block content %}
+<h4 class="mb-3">Add Customer</h4>
+<div class="card p-4" style="max-width:700px;">
+<form method="POST">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Customer Name *</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Company Name</label>
+      <input type="text" name="company_name" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Mobile Number</label>
+      <input type="text" name="phone" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Address</label>
+      <input type="text" name="address" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">GST Number</label>
+      <input type="text" name="gstin" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Customer Type *</label>
+      <select name="customer_type" class="form-select" required>
+        {% for t in customer_types %}
+        <option value="{{ t }}">{{ t|capitalize }}{% if t=='walkin' %} (pays immediately){% else %} (monthly billing){% endif %}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Credit Limit</label>
+      <input type="number" step="0.01" name="credit_limit" class="form-control" value="0">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Opening Balance</label>
+      <input type="number" step="0.01" name="opening_balance" class="form-control" value="0">
+    </div>
+  </div>
+  <button class="btn btn-brand mt-4" type="submit">Save Customer</button>
+  <a href="{{ url_for('customers_list') }}" class="btn btn-outline-secondary mt-4">Cancel</a>
+</form>
+</div>
+{% endblock %}
